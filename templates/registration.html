@@ -1,0 +1,393 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sign Up - MoneyMate</title>
+
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+<link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&family=Caveat:wght@600;700&display=swap" rel="stylesheet">
+
+<style>
+  :root {
+    --navy: #07173d;
+    --green: #12c96f;
+    --green-dark: #0a9a5a;
+    --lime: #7dff6a;
+    --blue: #1e8bff;
+    --gold: #ffc21a;
+  }
+
+  * { box-sizing: border-box; }
+
+  body {
+    font-family: 'Poppins', 'Segoe UI', sans-serif;
+    min-height: 100vh; margin: 0;
+    background: #eaf6f2; color: var(--navy);
+    overflow-x: hidden;
+  }
+
+  .page { min-height: 100vh; display: flex; }
+
+  /* ================= LEFT PANEL ================= */
+  .left {
+    flex: 1.1; position: relative; overflow: hidden; color: #fff;
+    padding: 36px 40px 50px 48px;
+    background:
+      radial-gradient(circle at 20% 10%, rgba(18,201,111,.4), transparent 38%),
+      radial-gradient(circle at 60% 80%, rgba(18,201,111,.55), transparent 45%),
+      linear-gradient(135deg, #061c3d 0%, #07335a 50%, #0a5a52 100%);
+  }
+  .left::before, .left::after {
+    content: ""; position: absolute; border-radius: 50%; z-index: 0;
+  }
+  .left::before {
+    width: 560px; height: 560px; left: -220px; bottom: -290px;
+    background: radial-gradient(circle, #1be58a, #0a8a5a 70%);
+    opacity: .75; animation: drift 10s ease-in-out infinite;
+  }
+  .left::after {
+    width: 400px; height: 400px; right: -150px; top: -180px;
+    background: radial-gradient(circle, #31e8a0, transparent 70%);
+    opacity: .55; animation: drift 12s ease-in-out infinite reverse;
+  }
+  @keyframes drift { 50% { transform: translate(30px, -25px) scale(1.08); } }
+  .left > * { position: relative; z-index: 2; }
+
+  /* Logo */
+  .brand { display: flex; align-items: center; gap: 26px; }
+  .logo {
+    position: relative; width: 120px; height: 105px;
+    font-size: 5.6rem; font-weight: 900; line-height: 1; text-align: center;
+    background: linear-gradient(135deg, #2bd4ff, var(--blue));
+    -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent;
+  }
+  .logo .arr {
+    position: absolute; top: -14px; right: -6px; font-size: 3.4rem;
+    -webkit-text-fill-color: var(--green); color: var(--green);
+  }
+  .logo .coin {
+    position: absolute; bottom: -8px; right: -12px; width: 52px; height: 52px; border-radius: 50%;
+    background: radial-gradient(circle at 35% 30%, #ffe680, var(--gold));
+    border: 3px solid #fff3b0; -webkit-text-fill-color: #8a5a00; color: #8a5a00;
+    font-size: 1.6rem; font-weight: 700; display: grid; place-items: center;
+    box-shadow: 0 4px 10px rgba(0,0,0,.3);
+  }
+  .brand-text h1 { font-size: 3.4rem; font-weight: 700; margin: 0; line-height: 1; }
+  .brand-text h1 span { color: var(--green); }
+  .brand-text p { margin: 8px 0 0; font-size: 1.2rem; }
+
+  .headline { font-size: clamp(2.2rem, 3.6vw, 3.1rem); font-weight: 600; margin-top: 50px; line-height: 1.15; }
+  .headline span { color: #2de08a; font-weight: 700; }
+  .sub { font-size: 1.7rem; font-weight: 500; line-height: 1.3; margin-top: 18px; }
+
+  .perks { margin-top: 36px; }
+  .perk { display: flex; align-items: center; gap: 18px; margin-bottom: 14px; transition: transform .3s; }
+  .perk:hover { transform: translateX(8px); }
+  .perk .pi {
+    width: 74px; height: 74px; border-radius: 50%; display: grid; place-items: center; font-size: 2.1rem; color: #fff; flex-shrink: 0;
+    background: radial-gradient(circle at 30% 30%, #1ab374, #0b6a4e);
+    border: 2px solid rgba(255,255,255,.2); box-shadow: 0 0 18px rgba(18,201,111,.35);
+  }
+  .perk b { display: block; font-size: 1.2rem; font-weight: 600; }
+  .perk span { font-size: 1rem; opacity: .95; }
+
+  .script {
+    position: absolute; right: 70px; top: 130px; z-index: 2;
+    font-family: 'Caveat', cursive; font-size: 2.5rem; line-height: 1; color: #fff;
+    transform: rotate(-12deg); text-align: left; animation: floaty 5s ease-in-out infinite;
+  }
+  .script::after {
+    content: ""; display: block; width: 130px; height: 14px; margin: 10px 0 0 40px;
+    border-bottom: 3px solid #fff; border-radius: 50%; transform: rotate(-8deg);
+  }
+
+  /* ---------- CSS Illustration ---------- */
+  .illus { position: absolute; right: 0; bottom: 0; width: 520px; height: 760px; z-index: 1; pointer-events: none; }
+  .girl {
+    position: absolute; right: 60px; bottom: 150px; font-size: 16rem; line-height: 1;
+    filter: drop-shadow(0 12px 16px rgba(0,0,0,.35)); animation: floaty 6s ease-in-out infinite .3s;
+  }
+  .phone {
+    position: absolute; left: 50px; bottom: 300px; width: 130px; height: 230px; border-radius: 22px;
+    background: linear-gradient(160deg, #0a2760, #061a45); border: 5px solid #101c3a;
+    transform: rotate(-6deg);
+    display: flex; flex-direction: column; align-items: center; justify-content: center; color: #28c4ff;
+    box-shadow: 0 16px 26px rgba(0,0,0,.4); animation: floaty 5s ease-in-out infinite;
+  }
+  .phone .pm { font-size: 2.4rem; font-weight: 900; line-height: 1; }
+  .phone small { font-size: .55rem; color: #fff; }
+  .phone .pb { display: flex; align-items: flex-end; gap: 5px; margin-top: 12px; }
+  .phone .pb i { width: 11px; border-radius: 2px 2px 0 0; background: linear-gradient(180deg,#59ffa5,#12b95f); animation: grow 1.5s ease-out both; transform-origin: bottom; }
+  .phone .pb i:nth-child(1){height:18px} .phone .pb i:nth-child(2){height:30px;animation-delay:.2s} .phone .pb i:nth-child(3){height:44px;animation-delay:.4s}
+  .phone .tick { position: absolute; bottom: 22px; right: 14px; color: #1be58a; font-size: 1.6rem; background: #fff; border-radius: 50%; line-height: 1; }
+
+  .stand {
+    position: absolute; left: -10px; bottom: 36px; width: 420px; height: 52px; border-radius: 50%;
+    background: linear-gradient(180deg, #6fa6d8, #3d6fa8); box-shadow: 0 10px 20px rgba(0,0,0,.35);
+  }
+  .piggy { position: absolute; left: 6px; bottom: 74px; font-size: 8.5rem; line-height: 1; filter: drop-shadow(0 8px 8px rgba(0,0,0,.3)); animation: floaty 4.5s ease-in-out infinite .5s; }
+  .stack { position: absolute; left: 220px; bottom: 74px; }
+  .stack i {
+    display: block; width: 92px; height: 24px; border-radius: 50%; margin-top: -10px;
+    background: linear-gradient(180deg,#ffd54a,#c58a00); border: 2px solid #ffe38a; box-shadow: 0 3px 5px rgba(0,0,0,.3);
+  }
+  .stack.s2 { left: 300px; bottom: 72px; }
+  .coin-big {
+    position: absolute; left: 170px; bottom: 44px; width: 74px; height: 74px; border-radius: 50%;
+    background: radial-gradient(circle at 35% 30%, #fff08a, #f5b800 65%, #c68a00);
+    border: 3px solid #ffd84d; display: grid; place-items: center; font-size: 2.2rem; font-weight: 700; color: #a66d00;
+    box-shadow: 0 6px 12px rgba(0,0,0,.35);
+  }
+  .plant-pot { position: absolute; right: 20px; bottom: 74px; width: 100px; height: 100px; border-radius: 8px 8px 26px 26px; background: linear-gradient(90deg,#fff,#e5edf4); box-shadow: 0 8px 12px rgba(0,0,0,.25); }
+  .plant-pot i { position: absolute; bottom: 90px; left: 6px; font-size: 6.4rem; color: #2cb552; filter: drop-shadow(0 4px 4px rgba(0,0,0,.3)); transform: rotate(-6deg); }
+  .spark { position: absolute; right: 70px; top: 230px; color: #ffe94a; font-size: 2.2rem; transform: rotate(20deg); animation: twinkle 1.6s infinite; }
+
+  @keyframes floaty { 0%,100% { transform: translateY(0); } 50% { transform: translateY(-12px); } }
+  @keyframes grow { from { transform: scaleY(0); } to { transform: scaleY(1); } }
+  @keyframes twinkle { 50% { opacity: .2; transform: rotate(20deg) scale(.7); } }
+
+  /* ================= RIGHT PANEL ================= */
+  .right {
+    flex: 1; padding: 22px 30px 30px; display: flex; flex-direction: column; align-items: center;
+    background:
+      radial-gradient(circle at 80% 0%, rgba(18,201,111,.4), transparent 40%),
+      radial-gradient(circle at 100% 100%, rgba(18,201,111,.4), transparent 40%),
+      #f2fbf8;
+  }
+  .top-bar { align-self: flex-end; display: flex; align-items: center; gap: 18px; font-size: .95rem; margin-bottom: 8px; }
+  .btn-signin-top {
+    border: 2px solid var(--navy); border-radius: 50px; padding: 8px 20px; font-weight: 600; color: var(--navy);
+    background: transparent; transition: .3s; text-decoration: none; display: inline-flex; gap: 8px; align-items: center;
+  }
+  .btn-signin-top:hover { background: var(--navy); color: #fff; }
+
+  .card-su {
+    width: 100%; max-width: 640px; background: #fff; border-radius: 34px; padding: 22px 46px 28px;
+    box-shadow: 0 25px 60px rgba(7,60,70,.2); border: 1px solid #e3eef7;
+    animation: cardIn 1s cubic-bezier(.2,.8,.2,1) both;
+  }
+  @keyframes cardIn { from { opacity: 0; transform: translateY(40px) scale(.96); } to { opacity: 1; transform: none; } }
+
+  .logo-sm { text-align: center; }
+  .logo-sm .logo { width: 84px; height: 74px; font-size: 3.8rem; margin: 0 auto; }
+  .logo-sm .logo .arr { font-size: 2.3rem; top: -10px; }
+  .logo-sm .logo .coin { width: 34px; height: 34px; font-size: 1.05rem; bottom: -6px; right: -10px; }
+  .card-su h2 { text-align: center; font-weight: 700; font-size: 2rem; margin: 6px 0 2px; }
+  .card-su .lead-s { text-align: center; margin-bottom: 20px; font-size: .98rem; }
+
+  .field { position: relative; margin-bottom: 11px; }
+  .field > i.lead-i { position: absolute; left: 24px; top: 50%; transform: translateY(-50%); font-size: 1.3rem; color: #0a1640; }
+  .field input {
+    width: 100%; height: 54px; border-radius: 20px; border: 1.5px solid #c8dcf5;
+    background: #f7fbff; padding: 0 52px 0 68px; font-size: 1.05rem; color: #0a1640; outline: none; transition: all .3s;
+  }
+  .field input::placeholder { color: #4a5a80; }
+  .field input:focus { border-color: var(--green); background: #fff; box-shadow: 0 0 0 .22rem rgba(18,201,111,.18); }
+  .field input.is-bad { border-color: #f0384a; box-shadow: 0 0 0 .2rem rgba(240,56,74,.12); }
+  .field .eye { position: absolute; right: 24px; top: 50%; transform: translateY(-50%); font-size: 1.35rem; cursor: pointer; color: #0a1640; }
+
+  .cat-label { font-weight: 500; margin: 14px 0 8px; }
+  .cats { display: flex; gap: 12px; flex-wrap: wrap; }
+  .cat {
+    flex: 1 1 auto; border: 1.5px solid #c8dcf5; background: #f7fbff; border-radius: 50px; padding: 10px 14px;
+    font-weight: 500; font-size: .98rem; display: flex; align-items: center; justify-content: center; gap: 8px;
+    color: #0a1640; cursor: pointer; transition: all .3s; white-space: nowrap;
+  }
+  .cat:hover { transform: translateY(-3px); border-color: var(--green); }
+  .cat.active { background: linear-gradient(90deg, #14d36f, #0a8f68); color: #fff; border-color: transparent; box-shadow: 0 6px 14px rgba(18,201,111,.4); }
+
+  .agree { display: flex; align-items: center; gap: 12px; margin: 16px 0 14px; font-size: .95rem; }
+  .agree a { color: var(--green-dark); text-decoration: none; font-weight: 500; }
+  .agree a:hover { text-decoration: underline; }
+  .form-check-input { width: 1.5em; height: 1.5em; border-radius: 6px; border-color: var(--green); cursor: pointer; margin: 0; flex-shrink: 0; }
+  .form-check-input:checked { background-color: var(--green); border-color: var(--green); }
+  .form-check-input:focus { box-shadow: 0 0 0 .2rem rgba(18,201,111,.25); }
+
+  .btn-signup {
+    width: 100%; height: 58px; border: none; border-radius: 50px; color: #fff; font-size: 1.3rem; font-weight: 600;
+    background: linear-gradient(90deg, #14d36f, #0a8f68);
+    box-shadow: 0 10px 24px rgba(18,201,111,.4); transition: all .3s;
+    display: flex; align-items: center; justify-content: center; gap: 12px;
+  }
+  .btn-signup:hover { transform: translateY(-4px); box-shadow: 0 16px 32px rgba(18,201,111,.55); }
+
+  .or { display: flex; align-items: center; gap: 14px; margin: 18px 0 12px; font-size: .95rem; }
+  .or::before, .or::after { content: ""; flex: 1; height: 1px; background: #bcd0ea; }
+
+  .btn-social {
+    width: 100%; height: 82px; border-radius: 20px; border: 1.5px solid #c8dcf5; background: #f7fbff;
+    font-size: 1.02rem; font-weight: 500; color: #0a1640; transition: all .3s;
+    display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px;
+  }
+  .btn-social:hover { background: #fff; transform: translateY(-3px); box-shadow: 0 10px 20px rgba(30,100,200,.15); border-color: #8fb8ee; }
+  .btn-social i { font-size: 1.9rem; line-height: 1; }
+  .btn-social .bi-google {
+    background: conic-gradient(from -45deg, #ea4335 0 25%, #fbbc05 0 50%, #34a853 0 75%, #4285f4 0);
+    -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent;
+  }
+  .btn-social .bi-facebook { color: #1877f2; }
+  .btn-social.fb { color: #1259c9; }
+
+  .bottom { text-align: center; margin-top: 16px; }
+  .bottom a { color: var(--green-dark); font-weight: 500; text-decoration: none; margin-left: 8px; }
+  .bottom a:hover { text-decoration: underline; }
+
+  .alert-mm { display: none; border-radius: 14px; font-size: .92rem; padding: 10px 14px; }
+
+  /* ================= RESPONSIVE ================= */
+  @media (max-width: 1199px) { .illus { opacity: .45; } .script { display: none; } }
+  @media (max-width: 991px) {
+    .page { flex-direction: column; }
+    .left { padding: 30px 22px 50px; }
+    .illus, .script { display: none; }
+    .brand-text h1 { font-size: 2.4rem; }
+    .logo { width: 90px; height: 80px; font-size: 4.2rem; }
+    .headline { margin-top: 30px; }
+    .sub { font-size: 1.3rem; }
+    .card-su { padding: 22px 20px 26px; border-radius: 28px; }
+    .top-bar { align-self: center; }
+  }
+</style>
+</head>
+
+<body>
+<div class="page">
+
+  <!-- ================= LEFT ================= -->
+  <section class="left">
+    <div class="brand">
+      <div class="logo">M<i class="bi bi-graph-up-arrow arr"></i><span class="coin">₹</span></div>
+      <div class="brand-text">
+        <h1>Money<span>Mate</span></h1>
+        <p>Track Smart, Save More.</p>
+      </div>
+    </div>
+
+    <h2 class="headline">Join <span>MoneyMate</span></h2>
+    <p class="sub">Start Your Smart<br>Financial Journey Today!</p>
+
+    <div class="perks">
+      <div class="perk"><div class="pi"><i class="bi bi-shield-check"></i></div><div><b>Secure &amp; Private</b><span>Your data is always safe</span></div></div>
+      <div class="perk"><div class="pi"><i class="bi bi-bar-chart-line-fill"></i></div><div><b>Track Expenses</b><span>Stay on top of your spending</span></div></div>
+      <div class="perk"><div class="pi"><i class="bi bi-piggy-bank-fill"></i></div><div><b>Save More</b><span>Reach your goals faster</span></div></div>
+      <div class="perk"><div class="pi"><i class="bi bi-bullseye"></i></div><div><b>Achieve Goals</b><span>Plan and achieve your dreams</span></div></div>
+    </div>
+
+    <div class="script d-none d-lg-block">Smart Choice<br>&nbsp;for a Better<br>&nbsp;&nbsp;Tomorrow</div>
+
+    <!-- CSS illustration -->
+    <div class="illus d-none d-lg-block">
+      <i class="bi bi-lightning-charge-fill spark"></i>
+      <div class="girl">🙋‍♀️</div>
+      <div class="phone">
+        <div class="pm">M</div><small>MoneyMate</small>
+        <div class="pb"><i></i><i></i><i></i></div>
+        <i class="bi bi-check-circle-fill tick"></i>
+      </div>
+      <div class="stand"></div>
+      <div class="piggy">🐷</div>
+      <div class="stack"><i></i><i></i><i></i><i></i><i></i><i></i></div>
+      <div class="stack s2"><i></i><i></i><i></i></div>
+      <div class="coin-big">₹</div>
+      <div class="plant-pot"><i class="bi bi-flower1"></i></div>
+    </div>
+  </section>
+
+  <!-- ================= RIGHT ================= -->
+  <section class="right">
+    <div class="top-bar">
+      <span>Already have an account?</span>
+      <a href="#" class="btn-signin-top">Sign In <i class="bi bi-arrow-right"></i></a>
+    </div>
+
+    <div class="card-su">
+      <div class="logo-sm"><div class="logo">M<i class="bi bi-graph-up-arrow arr"></i><span class="coin">₹</span></div></div>
+      <h2>Create Your Account</h2>
+      <p class="lead-s">It's quick and easy. Get started now!</p>
+
+      <div class="alert alert-mm" id="msg" role="alert"></div>
+
+      <form id="signupForm" novalidate>
+        <div class="field"><i class="bi bi-person-fill lead-i"></i><input type="text" id="name" placeholder="Full Name"></div>
+        <div class="field"><i class="bi bi-envelope-fill lead-i"></i><input type="email" id="email" placeholder="Email Address"></div>
+        <div class="field"><i class="bi bi-telephone-fill lead-i"></i><input type="tel" id="mobile" placeholder="Mobile Number" maxlength="10"></div>
+        <div class="field"><i class="bi bi-lock-fill lead-i"></i><input type="password" id="pass" placeholder="Create Password"><i class="bi bi-eye-slash eye" data-t="pass"></i></div>
+        <div class="field"><i class="bi bi-lock-fill lead-i"></i><input type="password" id="cpass" placeholder="Confirm Password"><i class="bi bi-eye-slash eye" data-t="cpass"></i></div>
+
+        <div class="cat-label">Select Your Category</div>
+        <div class="cats" id="cats">
+          <div class="cat active" data-v="Student"><i class="bi bi-person-fill"></i> Student</div>
+          <div class="cat" data-v="Working Professional"><i class="bi bi-briefcase-fill"></i> Working Professional</div>
+          <div class="cat" data-v="Other"><i class="bi bi-three-dots"></i> Other</div>
+        </div>
+
+        <div class="agree">
+          <input class="form-check-input" type="checkbox" id="agree" checked>
+          <label for="agree">I agree to the <a href="#">Terms &amp; Conditions</a> and <a href="#">Privacy Policy</a></label>
+        </div>
+
+        <button type="submit" class="btn-signup"><i class="bi bi-person-plus-fill"></i> Sign Up <i class="bi bi-arrow-right"></i></button>
+      </form>
+
+      <div class="or">or continue with</div>
+
+      <div class="row g-3">
+        <div class="col-6"><button class="btn-social" type="button"><i class="bi bi-google"></i>Continue with Google</button></div>
+        <div class="col-6"><button class="btn-social fb" type="button"><i class="bi bi-facebook"></i>Continue with Facebook</button></div>
+      </div>
+
+      <div class="bottom">Already have an account? <a href="#">Sign In</a></div>
+    </div>
+  </section>
+
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+<script>
+  // Show / hide password toggles
+  document.querySelectorAll(".eye").forEach(eye => {
+    eye.addEventListener("click", () => {
+      const input = document.getElementById(eye.dataset.t);
+      const show = input.type === "password";
+      input.type = show ? "text" : "password";
+      eye.className = "bi eye " + (show ? "bi-eye" : "bi-eye-slash");
+    });
+  });
+
+  // Category selection
+  let category = "Student";
+  document.querySelectorAll(".cat").forEach(c => c.addEventListener("click", () => {
+    document.querySelectorAll(".cat").forEach(x => x.classList.remove("active"));
+    c.classList.add("active");
+    category = c.dataset.v;
+  }));
+
+  // Front-end validation
+  document.getElementById("signupForm").addEventListener("submit", e => {
+    e.preventDefault();
+    const f = id => document.getElementById(id);
+    const msg = f("msg");
+    const fields = ["name", "email", "mobile", "pass", "cpass"];
+    fields.forEach(id => f(id).classList.remove("is-bad"));
+
+    const show = (text, ok) => {
+      msg.style.display = "block";
+      msg.className = "alert alert-mm " + (ok ? "alert-success" : "alert-danger");
+      msg.textContent = text;
+    };
+    const bad = id => f(id).classList.add("is-bad");
+
+    if (!f("name").value.trim()) { bad("name"); return show("Please enter your full name.", false); }
+    if (!/^\S+@\S+\.\S+$/.test(f("email").value)) { bad("email"); return show("Please enter a valid email address.", false); }
+    if (!/^[6-9]\d{9}$/.test(f("mobile").value)) { bad("mobile"); return show("Please enter a valid 10-digit mobile number.", false); }
+    if (f("pass").value.length < 6) { bad("pass"); return show("Password must be at least 6 characters.", false); }
+    if (f("pass").value !== f("cpass").value) { bad("cpass"); return show("Passwords do not match.", false); }
+    if (!f("agree").checked) return show("Please accept the Terms & Conditions and Privacy Policy.", false);
+
+    show("Account created for " + f("name").value.trim() + " (" + category + "). Welcome to MoneyMate!", true);
+  });
+</script>
+</body>
+</html>
