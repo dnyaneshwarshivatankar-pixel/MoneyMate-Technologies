@@ -1,0 +1,463 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MoneyMate - Track Smart, Save More</title>
+
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+<link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css" rel="stylesheet">
+
+<style>
+  :root {
+    --navy: #061a45;
+    --navy-2: #0a3a8c;
+    --green: #10c26b;
+    --green-dark: #0a9e55;
+    --blue: #1e6ff1;
+    --orange: #ff9a1f;
+    --purple: #8a3ffc;
+    --red: #f0384a;
+    --bg: #eaf1fd;
+    --sidebar-w: 270px;
+  }
+
+  body {
+    background: var(--bg);
+    font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+    color: #0e1a3a;
+  }
+
+  /* ================= Sidebar ================= */
+  .sidebar {
+    position: fixed; top: 0; left: 0; bottom: 0;
+    width: var(--sidebar-w);
+    background: linear-gradient(180deg, #051642 0%, #08307a 100%);
+    color: #fff;
+    padding: 24px 14px;
+    display: flex; flex-direction: column;
+    z-index: 1040;
+    overflow-y: auto;
+    transition: transform .3s;
+  }
+  .brand { text-align: center; margin-bottom: 28px; }
+  .brand-logo {
+    font-size: 3rem; font-weight: 900; line-height: 1;
+    background: linear-gradient(135deg, #20d3ff, var(--green));
+    -webkit-background-clip: text; background-clip: text;
+    -webkit-text-fill-color: transparent;
+  }
+  .brand h3 { font-weight: 800; margin: 4px 0 0; }
+  .brand h3 span { color: var(--green); }
+  .brand small { font-size: .85rem; opacity: .9; }
+
+  .side-nav { list-style: none; padding: 0; margin: 0; flex-grow: 1; }
+  .side-nav a {
+    display: flex; align-items: center; gap: 14px;
+    padding: 11px 16px; margin-bottom: 4px;
+    color: #fff; text-decoration: none; border-radius: 14px;
+    font-size: .95rem; transition: all .25s;
+  }
+  .side-nav a i { font-size: 1.35rem; width: 28px; text-align: center; }
+  .side-nav a:hover { background: rgba(255,255,255,.1); transform: translateX(4px); }
+  .side-nav a.active {
+    background: linear-gradient(90deg, #1450c8, #0f3f9f);
+    border-left: 4px solid var(--green);
+    font-weight: 600;
+  }
+  .side-nav .dot {
+    width: 30px; height: 30px; border-radius: 50%;
+    display: grid; place-items: center; font-size: 1.1rem; color: #fff;
+  }
+
+  .side-promo {
+    margin-top: 16px; padding: 20px 14px; text-align: center;
+    border-radius: 18px; font-weight: 700; font-size: 1.15rem; line-height: 1.3;
+    background: linear-gradient(135deg, #0b3a8a, #0a8c5a);
+    border: 1px solid rgba(255,255,255,.25);
+    box-shadow: 0 0 25px rgba(16,194,107,.35);
+  }
+  .side-promo i { font-size: 2.4rem; color: var(--green); display: block; }
+
+  /* ================= Main ================= */
+  .main { margin-left: var(--sidebar-w); padding: 20px 28px 30px; }
+
+  .topbar { display: flex; align-items: center; gap: 16px; margin-bottom: 20px; }
+  .search-box {
+    flex: 1; max-width: 530px; position: relative;
+  }
+  .search-box i { position: absolute; left: 18px; top: 50%; transform: translateY(-50%); color: var(--blue); font-size: 1.1rem; }
+  .search-box input {
+    width: 100%; border: 1px solid #cfdcf3; border-radius: 50px;
+    padding: 12px 20px 12px 48px; background: #f5f9ff; outline: none;
+  }
+  .search-box input:focus { border-color: var(--blue); box-shadow: 0 0 0 .2rem rgba(30,111,241,.15); }
+
+  .bell {
+    position: relative; width: 48px; height: 48px; border-radius: 50%;
+    background: #fff; display: grid; place-items: center; font-size: 1.3rem; color: var(--blue);
+    margin-left: auto; box-shadow: 0 4px 12px rgba(0,0,0,.06); cursor: pointer;
+  }
+  .bell .badge {
+    position: absolute; top: -2px; right: -2px; background: var(--red);
+    border-radius: 50%; font-size: .65rem; width: 20px; height: 20px;
+    display: grid; place-items: center; padding: 0;
+  }
+  .avatar {
+    width: 48px; height: 48px; border-radius: 50%;
+    background: linear-gradient(135deg, #ffb88c, #de6262);
+    display: grid; place-items: center; color: #fff; font-weight: 700; font-size: 1.3rem;
+    border: 2px solid #fff;
+  }
+
+  /* ================= Hero ================= */
+  .hero {
+    position: relative; overflow: hidden; border-radius: 22px;
+    background: linear-gradient(110deg, #071f58 0%, #0a3d9c 45%, #0aa85c 100%);
+    color: #fff; padding: 36px 40px; min-height: 225px;
+    box-shadow: 0 12px 30px rgba(7,31,88,.25);
+  }
+  .hero h2 { font-weight: 800; font-size: 2.1rem; }
+  .hero p { font-size: 1.1rem; max-width: 420px; opacity: .95; }
+  .btn-white {
+    background: #fff; color: #0b2a6b; font-weight: 600; border-radius: 12px; padding: 9px 22px;
+    transition: all .25s; border: none;
+  }
+  .btn-white:hover { transform: translateY(-3px); box-shadow: 0 8px 18px rgba(0,0,0,.25); color: var(--green-dark); }
+
+  .hero-art { position: absolute; right: 40px; bottom: 0; top: 0; width: 520px; }
+  .wallet {
+    position: absolute; right: 230px; top: 45px;
+    width: 200px; height: 150px; border-radius: 28px;
+    background: linear-gradient(145deg, #2d7bff, #0b3aa8);
+    box-shadow: 0 20px 35px rgba(0,0,0,.35), inset 0 -8px 0 rgba(0,0,0,.2);
+    display: grid; place-items: center;
+    font-size: 4.5rem; font-weight: 900; color: #fff;
+    animation: floaty 4s ease-in-out infinite;
+  }
+  .wallet::after {
+    content: ""; position: absolute; right: -14px; top: 55px;
+    width: 40px; height: 44px; border-radius: 12px; background: #0a2f86;
+    box-shadow: inset 0 0 0 6px #1b58d6;
+  }
+  .wallet .leaf {
+    position: absolute; top: -34px; right: 20px; font-size: 3rem; color: var(--green);
+    transform: rotate(20deg);
+  }
+  .coins { position: absolute; right: 410px; bottom: 25px; font-size: 3.2rem; filter: drop-shadow(0 6px 6px rgba(0,0,0,.3)); }
+  .bars { position: absolute; right: 0; bottom: 25px; display: flex; align-items: flex-end; gap: 12px; }
+  .bars div {
+    width: 36px; border-radius: 6px 6px 0 0;
+    background: linear-gradient(180deg, #7dffb4, #12c45f);
+    animation: grow 1.4s ease-out both;
+  }
+  .bars div:nth-child(1) { height: 50px; }
+  .bars div:nth-child(2) { height: 80px; animation-delay: .15s; }
+  .bars div:nth-child(3) { height: 110px; animation-delay: .3s; }
+  .bars div:nth-child(4) { height: 140px; animation-delay: .45s; }
+  .arrow-up { position: absolute; right: 30px; top: 25px; font-size: 5rem; color: #fff; opacity: .95; }
+  .sparkle { position: absolute; color: #fff; animation: twinkle 2s infinite; }
+
+  @keyframes floaty { 0%,100% { transform: translateY(0); } 50% { transform: translateY(-12px); } }
+  @keyframes grow { from { transform: scaleY(0); transform-origin: bottom; } to { transform: scaleY(1); transform-origin: bottom; } }
+  @keyframes twinkle { 50% { opacity: .2; transform: scale(.6); } }
+
+  /* ================= Cards ================= */
+  .card-mm {
+    background: #fff; border: 1px solid #e3ecfa; border-radius: 20px;
+    box-shadow: 0 6px 18px rgba(30,60,120,.07);
+    transition: transform .3s, box-shadow .3s; height: 100%;
+  }
+  .card-mm:hover { transform: translateY(-5px); box-shadow: 0 14px 28px rgba(30,60,120,.15); }
+
+  .stat { padding: 20px; display: flex; align-items: center; gap: 16px; position: relative; overflow: hidden; }
+  .stat::after {
+    content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 30px;
+    background: var(--wave); border-radius: 100% 100% 0 0 / 100% 100% 0 0; opacity: .6;
+  }
+  .stat .ico {
+    width: 66px; height: 66px; border-radius: 50%; display: grid; place-items: center;
+    font-size: 1.9rem; flex-shrink: 0;
+  }
+  .stat .label { font-size: .95rem; font-weight: 500; }
+  .stat .val { font-size: 1.75rem; font-weight: 800; line-height: 1.1; }
+  .stat .pct { font-size: .85rem; font-weight: 600; margin-left: 8px; }
+  .s-blue   { --wave: linear-gradient(90deg,#d6e7ff,#bcd6ff); }
+  .s-green  { --wave: linear-gradient(90deg,#d3f5e2,#aeeac8); }
+  .s-red    { --wave: linear-gradient(90deg,#ffe0e3,#ffc2c9); }
+  .s-purple { --wave: linear-gradient(90deg,#eadcff,#d5bdff); }
+
+  /* Donut */
+  .donut {
+    width: 170px; height: 170px; border-radius: 50%; flex-shrink: 0;
+    background: conic-gradient(
+      var(--orange) 0 37.5%, var(--blue) 37.5% 56.25%,
+      var(--purple) 56.25% 81.25%, var(--green) 81.25% 100%);
+    display: grid; place-items: center;
+    animation: spinIn 1.2s ease-out;
+  }
+  .donut .hole {
+    width: 98px; height: 98px; border-radius: 50%; background: #fff;
+    display: flex; flex-direction: column; align-items: center; justify-content: center;
+    box-shadow: 0 0 10px rgba(0,0,0,.08);
+  }
+  .donut .hole b { font-size: 1.25rem; }
+  .donut .hole small { font-size: .68rem; }
+  @keyframes spinIn { from { transform: rotate(-120deg) scale(.6); opacity: 0; } to { transform: none; opacity: 1; } }
+
+  .legend-row { display: flex; align-items: center; gap: 10px; margin-bottom: 8px; font-size: .95rem; }
+  .legend-row .dot { width: 14px; height: 14px; border-radius: 50%; }
+  .legend-row .amt { margin-left: auto; font-weight: 500; }
+
+  /* Budget */
+  .btn-green {
+    background: #0a9e65; color: #fff; border: none; border-radius: 10px;
+    padding: 8px 18px; font-weight: 600; transition: .25s;
+  }
+  .btn-green:hover { background: #087f51; color: #fff; transform: translateY(-2px); }
+  .progress { height: 26px; background: #e9eef5; border-radius: 50px; }
+  .progress-bar {
+    background: linear-gradient(90deg, #0fc46b, #12d478); border-radius: 50px;
+    width: 0; transition: width 1.6s ease;
+  }
+  .pill { background: #d8f7e6; color: var(--green-dark); font-weight: 700; padding: 6px 14px; border-radius: 10px; }
+
+  /* Transactions */
+  .tx { display: flex; align-items: center; gap: 14px; padding: 10px 0; border-bottom: 1px solid #edf1f8; }
+  .tx:last-child { border-bottom: none; }
+  .tx .tico {
+    width: 46px; height: 46px; border-radius: 50%; display: grid; place-items: center; font-size: 1.3rem;
+  }
+  .tx small { color: #6b7694; }
+  .neg { color: var(--red); font-weight: 700; }
+  .pos { color: var(--green-dark); font-weight: 700; }
+
+  /* Save promo */
+  .promo {
+    background: linear-gradient(120deg, #c7dcff 0%, #e8f0ff 50%, #bfe9d1 100%);
+    padding: 20px 28px; display: flex; align-items: center; gap: 20px; overflow: hidden; position: relative;
+  }
+  .promo .girl { font-size: 7rem; animation: floaty 4s ease-in-out infinite; }
+  .promo h4 { font-weight: 800; }
+  .btn-navy { background: #061a45; color: #fff; border-radius: 10px; padding: 8px 20px; border: none; font-weight: 600; transition: .25s; }
+  .btn-navy:hover { background: var(--green-dark); color: #fff; transform: translateY(-2px); }
+
+  /* Reveal */
+  .fade-up { opacity: 0; transform: translateY(30px); animation: fadeUp .8s forwards; }
+  @keyframes fadeUp { to { opacity: 1; transform: none; } }
+
+  .menu-btn { display: none; }
+
+  /* ================= Responsive ================= */
+  @media (max-width: 1199px) {
+    .hero-art { opacity: .35; }
+  }
+  @media (max-width: 991px) {
+    .sidebar { transform: translateX(-100%); }
+    .sidebar.open { transform: none; }
+    .main { margin-left: 0; padding: 16px; }
+    .menu-btn { display: grid; place-items: center; width: 46px; height: 46px; border: none; border-radius: 12px; background: #fff; font-size: 1.5rem; }
+    .hero h2 { font-size: 1.6rem; }
+    .promo .girl { font-size: 4.5rem; }
+  }
+</style>
+</head>
+
+<body>
+
+<!-- ================= SIDEBAR ================= -->
+<aside class="sidebar" id="sidebar">
+  <div class="brand">
+    <div class="brand-logo">M<i class="bi bi-leaf-fill" style="font-size:1.4rem;-webkit-text-fill-color:#10c26b"></i></div>
+    <h3>Money<span>Mate</span></h3>
+    <small>Track Smart, Save More.</small>
+  </div>
+
+  <ul class="side-nav">
+    <li><a href="#" class="active"><i class="bi bi-house-door-fill"></i> Dashboard</a></li>
+    <li><a href="#"><span class="dot" style="background:#10c26b"><i class="bi bi-plus-lg" style="font-size:1rem;width:auto"></i></span> Add Income</a></li>
+    <li><a href="#"><span class="dot" style="background:#f0384a"><i class="bi bi-dash-lg" style="font-size:1rem;width:auto"></i></span> Add Expense</a></li>
+    <li><a href="#"><i class="bi bi-bullseye"></i> Monthly Budget</a></li>
+    <li><a href="#"><i class="bi bi-piggy-bank-fill"></i> Savings Tracker</a></li>
+    <li><a href="#"><i class="bi bi-bar-chart-line-fill"></i> Reports &amp; Analytics</a></li>
+    <li><a href="#"><i class="bi bi-clock-history"></i> Transaction History</a></li>
+    <li><a href="#"><i class="bi bi-person"></i> My Profile</a></li>
+    <li><a href="#"><i class="bi bi-gear"></i> Settings</a></li>
+    <li><a href="#"><i class="bi bi-box-arrow-right"></i> Logout</a></li>
+  </ul>
+
+  <div class="side-promo">
+    <i class="bi bi-graph-up-arrow"></i>
+    Dream Big...<br>Save Smart!
+  </div>
+</aside>
+
+<!-- ================= MAIN ================= -->
+<main class="main">
+
+  <!-- Top bar -->
+  <div class="topbar">
+    <button class="menu-btn" onclick="document.getElementById('sidebar').classList.toggle('open')"><i class="bi bi-list"></i></button>
+    <div class="search-box">
+      <i class="bi bi-search"></i>
+      <input type="text" placeholder="Search transactions...">
+    </div>
+    <div class="bell"><i class="bi bi-bell"></i><span class="badge">2</span></div>
+    <div class="d-flex align-items-center gap-2">
+      <div class="avatar">A</div>
+      <span class="fw-semibold d-none d-sm-inline">Akshu <i class="bi bi-chevron-down small"></i></span>
+    </div>
+  </div>
+
+  <!-- Hero -->
+  <section class="hero fade-up">
+    <h2>Welcome Back, Akshu! 👋</h2>
+    <p class="mt-3">Track your expenses, manage your budget and achieve your financial goals.</p>
+    <a href="#" class="btn btn-white mt-2">View Reports <i class="bi bi-arrow-right"></i></a>
+
+    <div class="hero-art d-none d-md-block">
+      <i class="bi bi-stars sparkle" style="left:60px;top:35px;font-size:1.6rem"></i>
+      <i class="bi bi-stars sparkle" style="left:330px;top:70px;font-size:1.2rem;animation-delay:.7s"></i>
+      <div class="coins">🪙🪙</div>
+      <div class="wallet">M<i class="bi bi-leaf-fill leaf"></i></div>
+      <i class="bi bi-arrow-up-right arrow-up"></i>
+      <div class="bars"><div></div><div></div><div></div><div></div></div>
+    </div>
+  </section>
+
+  <!-- Stat cards -->
+  <div class="row g-3 mt-1">
+    <div class="col-12 col-sm-6 col-xl-3 fade-up" style="animation-delay:.1s">
+      <div class="card-mm stat s-blue">
+        <div class="ico" style="background:#cfe2ff;color:#1e6ff1"><i class="bi bi-wallet2"></i></div>
+        <div><div class="label">Total Balance</div>
+          <div class="val">₹7,000<span class="pct text-success"><i class="bi bi-arrow-up"></i>12%</span></div></div>
+      </div>
+    </div>
+    <div class="col-12 col-sm-6 col-xl-3 fade-up" style="animation-delay:.2s">
+      <div class="card-mm stat s-green">
+        <div class="ico" style="background:#c9f2db;color:#0fa75f"><i class="bi bi-arrow-down-circle-fill"></i></div>
+        <div><div class="label">Total Income</div>
+          <div class="val">₹15,000<span class="pct text-success"><i class="bi bi-arrow-up"></i>8%</span></div></div>
+      </div>
+    </div>
+    <div class="col-12 col-sm-6 col-xl-3 fade-up" style="animation-delay:.3s">
+      <div class="card-mm stat s-red">
+        <div class="ico" style="background:#ffd3d8;color:#f0384a"><i class="bi bi-dash-circle-fill"></i></div>
+        <div><div class="label">Total Expenses</div>
+          <div class="val">₹8,000<span class="pct text-success"><i class="bi bi-arrow-up"></i>5%</span></div></div>
+      </div>
+    </div>
+    <div class="col-12 col-sm-6 col-xl-3 fade-up" style="animation-delay:.4s">
+      <div class="card-mm stat s-purple">
+        <div class="ico" style="background:#e3d2ff;color:#8a3ffc"><i class="bi bi-piggy-bank-fill"></i></div>
+        <div><div class="label">Savings</div>
+          <div class="val">₹7,000<span class="pct text-success"><i class="bi bi-arrow-up"></i>15%</span></div></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Expense overview + Budget + Transactions + Promo -->
+  <div class="row g-3 mt-1">
+
+    <!-- Expense Overview -->
+    <div class="col-lg-6 fade-up" style="animation-delay:.5s">
+      <div class="card-mm p-4">
+        <div class="d-flex justify-content-between align-items-center mb-3">
+          <h5 class="fw-bold mb-0"><i class="bi bi-calendar3 text-primary me-2"></i>Expense Overview</h5>
+          <span class="small fw-semibold">This Month <i class="bi bi-chevron-down"></i></span>
+        </div>
+        <div class="d-flex align-items-center justify-content-around flex-wrap gap-3">
+          <div class="donut">
+            <div class="hole"><b>₹8,000</b><small>Total Expenses</small></div>
+          </div>
+          <div class="flex-grow-1" style="min-width:210px;max-width:280px">
+            <div class="legend-row"><span class="dot" style="background:var(--orange)"></span>Food<span class="amt">₹3,000 (37%)</span></div>
+            <div class="legend-row"><span class="dot" style="background:var(--blue)"></span>Travel<span class="amt">₹1,500 (19%)</span></div>
+            <div class="legend-row"><span class="dot" style="background:var(--purple)"></span>Shopping<span class="amt">₹2,000 (25%)</span></div>
+            <div class="legend-row"><span class="dot" style="background:var(--green)"></span>Others<span class="amt">₹1,500 (19%)</span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Monthly Budget -->
+    <div class="col-lg-6 fade-up" style="animation-delay:.6s">
+      <div class="card-mm p-4">
+        <div class="d-flex justify-content-between align-items-center mb-1">
+          <h5 class="fw-bold mb-0"><i class="bi bi-bullseye text-danger me-2"></i>Monthly Budget</h5>
+          <button class="btn btn-green">Set Budget <i class="bi bi-pencil"></i></button>
+        </div>
+        <p class="text-secondary mt-2">Set your monthly budget and track your progress</p>
+        <div class="d-flex align-items-center gap-3 flex-wrap mt-4">
+          <div class="progress flex-grow-1" style="min-width:200px">
+            <div class="progress-bar" id="budgetBar" data-w="67"></div>
+          </div>
+          <span class="fw-semibold">₹8,000 / ₹12,000</span>
+          <span class="pill">67%</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Recent Transactions -->
+    <div class="col-lg-6 fade-up" style="animation-delay:.7s">
+      <div class="card-mm p-4">
+        <div class="d-flex justify-content-between align-items-center mb-2">
+          <h5 class="fw-bold mb-0">Recent Transactions</h5>
+          <a href="#" class="text-primary text-decoration-none fw-semibold small">View All <i class="bi bi-arrow-right"></i></a>
+        </div>
+
+        <div class="tx">
+          <div class="tico" style="background:#ffe6c7;color:#ff9a1f"><i class="bi bi-cup-hot-fill"></i></div>
+          <div><div class="fw-semibold">Food</div><small>Today, 9:30 AM</small></div>
+          <div class="ms-auto neg">- ₹300</div>
+        </div>
+        <div class="tx">
+          <div class="tico" style="background:#d4e5ff;color:#1e6ff1"><i class="bi bi-briefcase-fill"></i></div>
+          <div><div class="fw-semibold">Salary</div><small>Yesterday, 6:00 PM</small></div>
+          <div class="ms-auto pos">+ ₹15,000</div>
+        </div>
+        <div class="tx">
+          <div class="tico" style="background:#d4e5ff;color:#1e6ff1"><i class="bi bi-cart-fill"></i></div>
+          <div><div class="fw-semibold">Shopping</div><small>Dec 16, 2025</small></div>
+          <div class="ms-auto neg">- ₹2,000</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Promo -->
+    <div class="col-lg-6 fade-up" style="animation-delay:.8s">
+      <div class="card-mm promo">
+        <div class="girl">👩‍🦱</div>
+        <div>
+          <h4>Save Today...<br>Secure Tomorrow!</h4>
+          <p class="mb-3 small">Small steps towards<br>a big financial future.</p>
+          <button class="btn btn-navy">Track Your Goals <i class="bi bi-arrow-right"></i></button>
+        </div>
+        <div class="ms-auto d-none d-md-block" style="font-size:4rem">🐷</div>
+      </div>
+    </div>
+
+  </div>
+</main>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+<script>
+  // Animate budget progress bar
+  window.addEventListener("load", () => {
+    const bar = document.getElementById("budgetBar");
+    setTimeout(() => bar.style.width = bar.dataset.w + "%", 400);
+  });
+
+  // Close sidebar on mobile when clicking a link
+  document.querySelectorAll(".side-nav a").forEach(a => {
+    a.addEventListener("click", e => {
+      e.preventDefault();
+      document.querySelectorAll(".side-nav a").forEach(x => x.classList.remove("active"));
+      a.classList.add("active");
+      document.getElementById("sidebar").classList.remove("open");
+    });
+  });
+</script>
+</body>
+</html>
